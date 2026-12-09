@@ -3,329 +3,611 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4 Anos Juntos</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
-            color: #333;
-        }
+    <meta name="theme-color" content="#b02f5a">
+    <meta name="description" content="Uma homenagem à nossa história de amor.">
+    <title>Anos Juntos</title>
 
-        header {
-            text-align: center;
-            padding: 50px 20px;
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 
-        header h1 {
-            font-size: 2.5rem;
-            color: #ff6b6b;
-            margin: 0;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            margin: 10px 0 0;
-        }
-
-        .timers {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .timer-box {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            width: 470px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .timer-box h3 {
-            font-size: 1.5rem;
-            color: #ff6b6b;
-            margin-bottom: 10px;
-        }
-
-        .timer-box .time {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .time span {
-            font-size: 1.2rem;
-            background: #ffe4e1;
-            color: #ff6b6b;
-            padding: 5px 1px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            display: block;
-            margin-bottom: 1px;
-        }
-
-        .timeline {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .timeline h2 {
-            text-align: center;
-            color: #ff6b6b;
-            margin-bottom: 20px;
-        }
-
-        .timeline-item {
-            margin: 20px 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .timeline-item:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .timeline-item img {
-            width: 100px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .timeline-item img:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .timeline-item .content {
-            max-width: 500px;
-        }
-
-        .timeline-item .content h3 {
-            font-size: 1.5rem;
-            color: #ff6b6b;
-        }
-
-        .timeline-item .content p {
-            font-size: 1rem;
-            margin-top: 5px;
-        }
-
-        .video-section {
-            text-align: center;
-            margin: 40px auto;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .video-section h2 {
-            color: #ff6b6b;
-            margin-bottom: 20px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-            margin-top: 40px;
-        }
-
-        footer p {
-            margin: 0;
-        }
-
-        .image-container {
-            display: flex;
-            justify-content: center; /* Centraliza as imagens */
-            gap: 20px; /* Espaçamento entre as imagens */
-        }
-
-        .image-container img {
-            width: 45%; /* Ajuste o tamanho das imagens conforme necessário */
-        }
-
-        @media (max-width: 600px) {
-    .timeline-item {
-        flex-direction: column; /* Ajusta os itens da linha do tempo para coluna em telas menores */
-        text-align: center;
-    }
-
-    .timeline-item img {
-        margin: 10px auto; /* Ajusta o espaço da imagem */
-    }
-
-    .timer-box {
-        width: 85%; /* Garante que a caixa de tempo ocupe toda a largura disponível */
-        max-width: 85%; /* Permite que ocupe toda a largura na tela pequena */
-        margin: 0 0px; /* Adiciona espaçamento lateral */
-    }
-
-    .timers {
-        flex-direction: column; /* Alinha as caixas de tempo em coluna */
-    }
-
-    iframe {
-        width: 90%; /* Ajusta o vídeo para ocupar toda a largura disponível */
-        max-width: 400px; /* Limita o tamanho do vídeo */
-    }
-}
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Roda antes da página aparecer, para não "piscar" o tema nem a tela de abertura
+        (function () {
+            var h = document.documentElement;
+            h.classList.add('js');
+            try {
+                if (localStorage.getItem('theme') === 'dark') h.setAttribute('data-theme', 'dark');
+                if (sessionStorage.getItem('unlocked') === '1') h.classList.add('unlocked');
+            } catch (e) { /* ignorar */ }
+        })();
+    </script>
 </head>
 <body>
-    <header>
-        <h1>4 Anos de Amor</h1>
-        <p><strong>Uma jornada cheia de momentos especiais</strong></p>
-        <p>Começando pela nossa música, a melodia do nosso amor, deixe tocar! <br>🎵🥰❤️</p>
-        <br>
-        <iframe width="300" height="315" src="https://www.youtube.com/embed/R1X8UXYJzL4" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        <div class="timers">
-            <div class="timer-box">
-                <h3>Juntos há:</h3>
-                <div class="time" id="timeTogether">
-                    <p><span>Anos</span></p>
-                    <span>Dias</span>
-                    <span>Horas</span>
-                    <span>Minutos</span>
-                    <span>Segundos</span>
-                </div>
-            </div>
 
-            <div class="timer-box">
-                <h3>Faltam para o 4° aniversário:</h3>
-                <div class="time" id="countdown">
-                    <span>Anos</span>
-                    <span>Dias</span>
-                    <span>Horas</span>
-                    <span>Minutos</span>
-                    <span>Segundos</span>
-                </div>
-            </div>
+    <!-- Ícones reutilizáveis -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.4C.9 8.1 2.9 4.5 6.4 4.5c2 0 3.7 1.1 5.6 3.3 1.9-2.2 3.6-3.3 5.6-3.3 3.5 0 5.5 3.6 4 7.1C19.5 16.4 12 21 12 21z"/></symbol>
+        <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.8l8-1.6v6.1A3.5 3.5 0 1 0 21 15.5V3.6z"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 5v12M5 11h12"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M17 3l3.5 3.5L17 10M3.5 11V9.5A3 3 0 0 1 6.5 6.5h14M7 21l-3.5-3.5L7 14M20.5 13v1.5a3 3 0 0 1-3 3h-14"/></symbol>
+        <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+        <symbol id="i-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+        <symbol id="i-exitfull" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.4 15.5a.7.7 0 0 0-.9-.9z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    </svg>
+
+    <!-- Tela de abertura (pergunta-surpresa). Configurável em script.js (GATE) -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+        <div class="gate-card">
+            <svg class="gate-heart" aria-hidden="true"><use href="#i-heart"/></svg>
+            <p class="gate-kicker">Uma surpresa para você</p>
+            <h2 id="gateTitle">Antes de entrar…</h2>
+            <p class="gate-question" id="gateQuestion"></p>
+            <form id="gateForm" autocomplete="off" novalidate>
+                <input id="gateInput" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" aria-label="Sua resposta">
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </form>
+            <p class="gate-msg" id="gateMsg" role="status"></p>
+            <button type="button" class="gate-skip" id="gateSkip" hidden>Entrar mesmo assim</button>
         </div>
+    </div>
+
+    <!-- Corações flutuantes (decorativo) -->
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <!-- Navegação -->
+    <header class="nav" id="nav">
+        <a class="brand" href="#inicio" aria-label="Voltar ao início">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            <span>Nossa História</span>
+        </a>
+        <nav aria-label="Seções do site">
+            <a href="#inicio">Início</a>
+            <a href="#tempo">Juntos</a>
+            <a href="#historia">História</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#cartinha">Cartinha</a>
+            <a href="#video">Vídeo</a>
+        </nav>
     </header>
 
-  <section class="timeline">
-    <h2>Nossa História</h2>
-    <div class="timeline-item">
-        <img src="maos.jpeg" alt="Primeiro encontro">
-        <div class="content">
-            <h3>Nossa Primeira Foto</h3>
-            <p>O dia que nossas vidas mudaram para sempre.</p>
-        </div>
-    </div>
+    <main>
+        <!-- ============ INÍCIO ============ -->
+        <section class="hero" id="inicio">
+            <div class="hero-inner">
+                <div class="hero-text reveal">
+                    <p class="eyebrow" id="heroEyebrow">Uma história de amor</p>
+                    <h1>Nossa história<br><em>de amor</em></h1>
+                    <p class="tagline">Uma jornada cheia de momentos especiais</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#historia">Conheça nossa história</a>
+                        <a class="btn btn-ghost" href="#tempo">Nosso tempo juntos</a>
+                    </div>
+                </div>
 
-    <div class="timeline-item">
-        <div class="content">
-            <h3>Tantos Momentos e Viagens Juntos</h3>
-            <p>Explorando o mundo e criando memórias inesquecíveis.</p>
-        </div>
-    </div>
+                <div class="player reveal" style="--d:.15s">
+                    <div class="player-head">
+                        <span class="player-icon"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span>
+                        <div>
+                            <p class="player-label">Nossa música</p>
+                            <p class="player-sub">Começando pela nossa música, a melodia do nosso amor, deixe tocar!</p>
+                        </div>
+                    </div>
+                    <div class="tabs" role="tablist" aria-label="Escolha como ouvir a nossa música">
+                        <button type="button" role="tab" id="tab-local" class="tab" aria-selected="true" aria-controls="panel-local">Nosso disco</button>
+                        <button type="button" role="tab" id="tab-spotify" class="tab" aria-selected="false" aria-controls="panel-spotify" tabindex="-1">Spotify</button>
+                        <button type="button" role="tab" id="tab-video" class="tab" aria-selected="false" aria-controls="panel-video" tabindex="-1">YouTube</button>
+                    </div>
 
-    <div class="image-container">
-        <img src="teste.jpeg" alt="Primeira viagem">
-        <img src="teste1.jpeg" alt="Primeira viagem">
-    </div>
+                    <!-- Player próprio: usa musica.mp3 e capa.png (mesma pasta do site).
+                         Se o arquivo não carregar, o site muda sozinho para o Spotify. -->
+                    <div role="tabpanel" id="panel-local" aria-labelledby="tab-local">
+                        <div class="music" id="music" data-title="Nossa música">
+                            <audio id="song" src="musica.mp3" preload="metadata"></audio>
 
-    <div class="timeline-item">
-        <div class="content">
-            <h3>Nossos Momentos de Riso</h3>
-            <p>As risadas que compartilhamos são as melhores memórias que levaremos para o resto da vida.</p>
-            <img src="riso.jpeg" alt="Primeiro encontro">
-        </div>
-    </div>
+                            <div class="vinyl-stage" id="vinylStage">
+                                <div class="vinyl" id="vinyl">
+                                    <img class="vinyl-cover" src="capa.png" alt="Capa do nosso disco" draggable="false">
+                                    <span class="vinyl-hole"></span>
+                                </div>
+                                <span class="tonearm" aria-hidden="true"></span>
+                            </div>
 
-    <div class="timeline-item">
-        <div class="content">
-            <h3>Natal e 4 Anos de Nós</h3>
-            <p>Obrigada por tudo, por todos os momentos, por todo o amor e por ser a pessoa mais incrível do meu mundo, eu te amo mais que tudo.</p>
-        </div>
-    </div>
+                            <div class="m-seek">
+                                <span class="m-time" id="mCur">0:00</span>
+                                <input class="range" id="mSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progresso da música" disabled>
+                                <span class="m-time" id="mDur">0:00</span>
+                            </div>
 
-    <div class="image-container">
-        <img src="atualmente.jpeg" alt="Aniversário de namoro">
-    </div>
-</section>
+                            <div class="m-controls">
+                                <button type="button" class="ctl" id="mRepeat" aria-pressed="false" title="Repetir" aria-label="Repetir a música"><svg class="icon"><use href="#i-repeat"/></svg></button>
+                                <button type="button" class="ctl ctl-big" id="mPlay" aria-label="Tocar" title="Tocar" disabled><svg class="icon"><use href="#i-play" id="mPlayIcon"/></svg></button>
+                                <div class="vol">
+                                    <button type="button" class="ctl" id="mMute" aria-label="Silenciar" title="Silenciar"><svg class="icon"><use href="#i-vol" id="mMuteIcon"/></svg></button>
+                                    <input class="range range-vol" id="mVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+                                </div>
+                            </div>
+                            <p class="m-note" id="mNote" role="status"></p>
+                        </div>
+                    </div>
 
-     <section class="video-section">
-        <h2>Nosso Vídeo Especial</h2>
-        <p>Palavras não conseguem descrever o quanto você significa para mim, então fiz um vídeo para você meu amor, espero que goste! ❤️🥰</p>
-        <br>
-        <iframe width="300" height="315" src="https://www.youtube.com/embed/YM4b2_wvsFw?si=9E5finpmwWF-Osbz"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-        </iframe>
-    </section>
+                    <div role="tabpanel" id="panel-spotify" aria-labelledby="tab-spotify" hidden>
+                        <div class="spotify-frame">
+                            <iframe
+                                src="https://open.spotify.com/embed/track/5MnZisUGPBNKrV4jF9BHt8?utm_source=generator"
+                                title="Nossa música no Spotify"
+                                height="152"
+                                frameborder="0"
+                                loading="lazy"
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                        </div>
+                        <p class="player-foot">
+                            <a href="https://open.spotify.com/track/5MnZisUGPBNKrV4jF9BHt8" target="_blank" rel="noopener">Abrir no Spotify</a>
+                        </p>
+                    </div>
 
-    <footer>
-        <p><strong>Com amor, para sempre. ❤️</strong></p>
-        <p><strong>Prometo continuar escrevendo essa história ao seu lado, um dia de cada vez.</strong></p>
+                    <div role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube.com/embed/R1X8UXYJzL4"
+                                title="Nossa música"
+                                frameborder="0"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
+                        </div>
+                        <p class="player-foot">
+                            <a href="https://www.youtube.com/watch?v=R1X8UXYJzL4" target="_blank" rel="noopener">Abrir no YouTube</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <a class="scroll-hint" href="#tempo" aria-label="Descer para a próxima seção">
+                <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            </a>
+        </section>
+
+        <!-- ============ CONTADORES ============ -->
+        <section class="section" id="tempo">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="kicker">Cada segundo conta</p>
+                    <h2>O nosso tempo</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                </div>
+
+                <p class="today-banner" id="todayBanner" hidden></p>
+
+                <div class="counters">
+                    <article class="counter-card featured reveal">
+                        <h3>Juntos há:</h3>
+                        <div class="units" role="timer" aria-live="off" style="--n:5">
+                            <div class="unit"><b id="t-years">0</b><span>Anos</span></div>
+                            <div class="unit"><b id="t-days">0</b><span>Dias</span></div>
+                            <div class="unit"><b id="t-hours">00</b><span>Horas</span></div>
+                            <div class="unit"><b id="t-minutes">00</b><span>Minutos</span></div>
+                            <div class="unit"><b id="t-seconds" class="sec">00</b><span>Segundos</span></div>
+                        </div>
+                        <p class="counter-note" id="sinceNote"></p>
+                    </article>
+
+                    <article class="counter-card reveal" style="--d:.12s">
+                        <h3 id="countdownTitle">Faltam para o próximo aniversário:</h3>
+                        <div class="units" role="timer" aria-live="off" style="--n:4">
+                            <div class="unit"><b id="c-days">0</b><span>Dias</span></div>
+                            <div class="unit"><b id="c-hours">00</b><span>Horas</span></div>
+                            <div class="unit"><b id="c-minutes">00</b><span>Minutos</span></div>
+                            <div class="unit"><b id="c-seconds" class="sec">00</b><span>Segundos</span></div>
+                        </div>
+                        <p class="counter-note" id="nextNote"></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ NOSSA HISTÓRIA ============ -->
+        <section class="section section-soft" id="historia">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="kicker">Momento após momento</p>
+                    <h2>Nossa História</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                </div>
+
+                <div class="timeline">
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Nossa primeira foto">
+                                <img src="maos.jpeg" alt="Nossa primeira foto" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 1</span>
+                            <h3>Nossa Primeira Foto</h3>
+                            <p>O dia que nossas vidas mudaram para sempre.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media duo reveal reveal-right">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Momentos e viagens juntos">
+                                <img src="teste.jpeg" alt="Momentos e viagens juntos" loading="lazy" style="--pos:center 30%">
+                            </button>
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Momentos e viagens juntos">
+                                <img src="teste1.jpeg" alt="Momentos e viagens juntos" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-left">
+                            <span class="chapter">Capítulo 2</span>
+                            <h3>Tantos Momentos e Viagens Juntos</h3>
+                            <p>Explorando o mundo e criando memórias inesquecíveis.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Nossos momentos de riso">
+                                <img src="riso.jpeg" alt="Nossos momentos de riso" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 3</span>
+                            <h3>Nossos Momentos de Riso</h3>
+                            <p>As risadas que compartilhamos são as melhores memórias que levaremos para o resto da vida.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-right">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Natal e 4 anos de nós">
+                                <img src="atualmente.jpeg" alt="Natal e 4 anos de nós" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-left">
+                            <span class="chapter">Capítulo 4</span>
+                            <h3>Natal e 4 Anos de Nós</h3>
+                            <p>Obrigada por tudo, por todos os momentos, por todo o amor e por ser a pessoa mais incrível do meu mundo, eu te amo mais que tudo.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Ano Novo 2024">
+                                <img src="anonovo24.jpg" alt="Ano Novo 2024" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 5</span>
+                            <h3>Ano Novo 2024</h3>
+                            <p>Começando mais um ano ao seu lado.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media duo reveal reveal-right">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Viagem à Bahia">
+                                <img src="viagembahia.jpg" alt="Viagem à Bahia" loading="lazy" style="--pos:center 30%">
+                            </button>
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Viagem à Bahia">
+                                <img src="viagembahia2.jpg" alt="Viagem à Bahia" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-left">
+                            <span class="chapter">Capítulo 6</span>
+                            <h3>Viagem à Bahia</h3>
+                            <p>Um passeio para ficar na memória, lado a lado.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Family Day">
+                                <img src="familyday.jpg" alt="Family Day" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 7</span>
+                            <h3>Family Day</h3>
+                            <p>Mais um dia especial ao lado de quem a gente ama.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media duo reveal reveal-right">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Viagem a Campos">
+                                <img src="viagemcampos.jpg" alt="Viagem a Campos" loading="lazy" style="--pos:center 30%">
+                            </button>
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Viagem a Campos">
+                                <img src="viagemcampos2.jpg" alt="Viagem a Campos" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-left">
+                            <span class="chapter">Capítulo 8</span>
+                            <h3>Viagem a Campos</h3>
+                            <p>Mais um destino, e a melhor companhia de sempre.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Ano Novo 2025">
+                                <img src="anonovo25.jpg" alt="Ano Novo 2025" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 9</span>
+                            <h3>Ano Novo 2025</h3>
+                            <p>Um novo ano começando, e a gente seguindo junto.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media reveal reveal-right">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Formatura">
+                                <img src="formatura.jpg" alt="Formatura" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-left">
+                            <span class="chapter">Capítulo 10</span>
+                            <h3>Formatura</h3>
+                            <p>Uma conquista para comemorar e guardar com carinho.</p>
+                        </div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-media duo reveal reveal-left">
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Salto Grande">
+                                <img src="saltogrande.jpg" alt="Salto Grande" loading="lazy" style="--pos:center 30%">
+                            </button>
+                            <button type="button" class="photo-btn" data-lightbox aria-label="Ampliar foto: Salto Grande">
+                                <img src="saltogrande2.jpg" alt="Salto Grande" loading="lazy" style="--pos:center 30%">
+                            </button>
+                        </div>
+                        <div class="tl-text reveal reveal-right">
+                            <span class="chapter">Capítulo 11</span>
+                            <h3>Salto Grande</h3>
+                            <p>Mais um lugar para guardar nas nossas lembranças.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALERIA ============ -->
+        <section class="section" id="galeria">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="kicker">Para guardar no coração</p>
+                    <h2>Nossas Memórias</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                </div>
+
+                <div class="gallery" id="gallery">
+                    <button type="button" class="g-item reveal" data-lightbox data-gallery aria-label="Ampliar foto: Nossa primeira foto">
+                        <img src="maos.jpeg" alt="Nossa primeira foto" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:.08s" data-lightbox data-gallery aria-label="Ampliar foto: Momentos e viagens juntos">
+                        <img src="teste.jpeg" alt="Momentos e viagens juntos" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:.16s" data-lightbox data-gallery aria-label="Ampliar foto: Momentos e viagens juntos">
+                        <img src="teste1.jpeg" alt="Momentos e viagens juntos" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:.24s" data-lightbox data-gallery aria-label="Ampliar foto: Nossos momentos de riso">
+                        <img src="riso.jpeg" alt="Nossos momentos de riso" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:.32s" data-lightbox data-gallery aria-label="Ampliar foto: Natal e 4 anos de nós">
+                        <img src="atualmente.jpeg" alt="Natal e 4 anos de nós" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.16s" data-lightbox data-gallery aria-label="Ampliar foto: Ano Novo 2024">
+                        <img src="anonovo24.jpg" alt="Ano Novo 2024" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.00s" data-lightbox data-gallery aria-label="Ampliar foto: Viagem à Bahia">
+                        <img src="viagembahia.jpg" alt="Viagem à Bahia" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.08s" data-lightbox data-gallery aria-label="Ampliar foto: Viagem à Bahia">
+                        <img src="viagembahia2.jpg" alt="Viagem à Bahia" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.16s" data-lightbox data-gallery aria-label="Ampliar foto: Family Day">
+                        <img src="familyday.jpg" alt="Family Day" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.00s" data-lightbox data-gallery aria-label="Ampliar foto: Viagem a Campos">
+                        <img src="viagemcampos.jpg" alt="Viagem a Campos" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.08s" data-lightbox data-gallery aria-label="Ampliar foto: Viagem a Campos">
+                        <img src="viagemcampos2.jpg" alt="Viagem a Campos" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.16s" data-lightbox data-gallery aria-label="Ampliar foto: Ano Novo 2025">
+                        <img src="anonovo25.jpg" alt="Ano Novo 2025" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.00s" data-lightbox data-gallery aria-label="Ampliar foto: Formatura">
+                        <img src="formatura.jpg" alt="Formatura" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.08s" data-lightbox data-gallery aria-label="Ampliar foto: Salto Grande">
+                        <img src="saltogrande.jpg" alt="Salto Grande" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                    <button type="button" class="g-item reveal" style="--d:0.16s" data-lightbox data-gallery aria-label="Ampliar foto: Salto Grande">
+                        <img src="saltogrande2.jpg" alt="Salto Grande" loading="lazy" style="--pos:center 30%">
+                        <span class="g-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CARTINHA ============ -->
+        <section class="section" id="cartinha">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <p class="kicker">Uma surpresa para você</p>
+                    <h2>Uma Cartinha</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                </div>
+
+                <div class="letter reveal" id="letter">
+                    <button type="button" class="envelope" id="envelopeBtn" aria-expanded="false" aria-controls="letterPaper">
+                        <span class="env-paper" aria-hidden="true"></span>
+                        <span class="env-front" aria-hidden="true"></span>
+                        <span class="env-flap" aria-hidden="true"></span>
+                        <span class="env-seal" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                        <span class="env-hint" id="envHint">Toque para abrir</span>
+                    </button>
+
+                    <!-- Texto da cartinha: usa as suas palavras já existentes no site.
+                         Para trocar, edite os parágrafos abaixo (classe "type"). -->
+                    <div class="paper" id="letterPaper" aria-live="off">
+                        <p class="paper-greet type">Meu amor,</p>
+                        <p class="type">Palavras não conseguem descrever o quanto você significa para mim e o quanto sou feliz por ter você ao meu lado.</p>
+                        <p class="type">Obrigada por tudo, por cada momento que vivemos, por cada sorriso, cada abraço e por todo o amor que você me dá. Obrigada por ser essa pessoa tão incrível e por tornar meus dias mais felizes. Você é, sem dúvidas, a pessoa mais especial do meu mundo, e eu sou muito feliz por poder compartilhar minha vida com você.</p>
+                        <p class="type">E, apesar de tudo o que você está passando, quero que saiba que você nunca estará sozinha. Estarei sempre ao seu lado, para tudo o que precisar, nos dias bons e principalmente nos dias difíceis. Quero ser seu apoio, seu abraço e a pessoa com quem você sempre poderá contar. Nunca quero que tenha dúvidas do amor que sinto por você e tudo o que mais quero é te ver bem e feliz.</p>
+                        <p class="type">Eu te amo mais do que consigo explicar e quero continuar vivendo muitos e muitos anos ao seu lado, criando novas lembranças, realizando nossos sonhos e tendo a certeza de que, independente do que aconteça, sempre teremos um ao outro.</p>
+                        <p class="type">Prometo continuar escrevendo essa história com você, um dia de cada vez, sempre com muito amor, carinho e vontade de fazer dar certo.</p>
+                        <p class="type">Obrigada por ser meu amor, minha companhia e uma das partes mais bonitas da minha vida.</p>
+                        <p class="paper-sign type">Com amor, para sempre.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ VÍDEO ESPECIAL ============ -->
+        <section class="section section-soft" id="video">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <p class="kicker">Feito com carinho</p>
+                    <h2>Nosso Vídeo Especial</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                    <p class="lead">Palavras não conseguem descrever o quanto você significa para mim, então fiz um vídeo para você meu amor, espero que goste! ❤️🥰</p>
+                </div>
+
+                <div class="player player-wide reveal">
+                    <!-- Player próprio: usa video.mp4. A capa vem de data-poster (troque pelo nome da foto que quiser).
+                         Se o arquivo não carregar, entra o vídeo original do YouTube (data-youtube). -->
+                    <div class="vplayer" id="vplayer"
+                         data-poster="atualmente.jpeg"
+                         data-youtube="https://www.youtube.com/embed/YM4b2_wvsFw?si=9E5finpmwWF-Osbz">
+                        <video id="vid" src="video.mp4" preload="metadata" playsinline></video>
+
+                        <button type="button" class="v-big" id="vBig" aria-label="Assistir ao vídeo">
+                            <span><svg class="icon"><use href="#i-play"/></svg></span>
+                        </button>
+
+                        <div class="v-bar" id="vBar">
+                            <input class="range" id="vSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progresso do vídeo" disabled>
+                            <div class="v-row">
+                                <button type="button" class="ctl" id="vPlay" aria-label="Tocar" title="Tocar"><svg class="icon"><use href="#i-play" id="vPlayIcon"/></svg></button>
+                                <span class="m-time"><span id="vCur">0:00</span> / <span id="vDur">0:00</span></span>
+                                <span class="v-spacer"></span>
+                                <div class="vol">
+                                    <button type="button" class="ctl" id="vMute" aria-label="Silenciar" title="Silenciar"><svg class="icon"><use href="#i-vol" id="vMuteIcon"/></svg></button>
+                                    <input class="range range-vol" id="vVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume do vídeo">
+                                </div>
+                                <button type="button" class="ctl" id="vFull" aria-label="Tela cheia" title="Tela cheia"><svg class="icon"><use href="#i-full" id="vFullIcon"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="file-note" id="fileNote" hidden>
+                    Dica: o vídeo do YouTube só carrega quando o site é aberto por um endereço web
+                    (hospedagem, GitHub Pages, Netlify ou um servidor local), e não clicando direto no arquivo.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ COMPARTILHAR / QR CODE ============ -->
+        <section class="section section-soft" id="compartilhar">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <p class="kicker">Para guardar e presentear</p>
+                    <h2>Leve essa história com você</h2>
+                    <span class="divider" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+                </div>
+
+                <div class="share-card reveal">
+                    <div class="qr-box">
+                        <canvas id="qrCanvas" width="280" height="280" role="img" aria-label="QR Code para abrir este site"></canvas>
+                        <p class="qr-empty" id="qrEmpty" hidden>Cole o endereço do site ao lado para gerar o QR Code.</p>
+                    </div>
+                    <div class="share-info">
+                        <p>Aponte a câmera do celular para o QR Code e abra esta história na hora. Dá para imprimir e colocar num cartão ou presente.</p>
+                        <label for="shareUrl">Endereço do site</label>
+                        <input id="shareUrl" type="url" inputmode="url" placeholder="https://seu-site.com" autocomplete="off" spellcheck="false">
+                        <div class="share-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="copyLink">Copiar link</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="shareBtn" hidden>Compartilhar</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="downloadQr">Baixar QR Code</button>
+                        </div>
+                        <p class="share-msg" id="shareMsg" role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MENSAGEM FINAL ============ -->
+        <section class="finale" id="final">
+            <div class="container narrow reveal">
+                <svg class="finale-heart" aria-hidden="true"><use href="#i-heart"/></svg>
+                <p class="finale-title"><strong>Com amor, para sempre.</strong></p>
+                <p class="finale-text" data-typewriter><strong>Prometo continuar escrevendo essa história ao seu lado, um dia de cada vez.</strong></p>
+                <p class="finale-since" id="finaleSince"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Feito com amor ♥</p>
     </footer>
 
-    <script>
-        const startDate = new Date('2020-12-28T00:00:00'); // Data inicial do relacionamento
-        const anniversaryDate = new Date('2024-12-27T00:00:00'); //Próximo aniversário
+    <!-- Botões flutuantes -->
+    <button type="button" class="fab fab-fx" id="fxToggle" aria-pressed="true" title="Ativar/desativar corações flutuantes">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+        <span>Efeitos</span>
+    </button>
+    <button type="button" class="fab fab-theme" id="themeToggle" aria-pressed="false" title="Alternar entre modo claro e escuro">
+        <svg class="icon" aria-hidden="true"><use href="#i-moon" id="themeIcon"/></svg>
+        <span id="themeLabel">Modo noite</span>
+    </button>
+    <button type="button" class="fab fab-top" id="toTop" aria-label="Voltar ao início">
+        <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+    </button>
 
-        function updateTimers() {
-        const now = new Date();
+    <!-- Visualizador de fotos -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de fotos" aria-hidden="true">
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button>
+        <button type="button" class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior"><svg class="icon"><use href="#i-left"/></svg></button>
+        <figure class="lb-figure">
+            <img id="lbImg" src="" alt="">
+            <figcaption id="lbCap"></figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Próxima foto"><svg class="icon"><use href="#i-right"/></svg></button>
+        <p class="lb-count" id="lbCount"></p>
+    </div>
 
-    // Calculando o tempo juntos
-    const timeTogether = now - startDate;
-    const togetherYears = Math.floor(timeTogether / (1000 * 60 * 60 * 24 * 365));
-    const togetherDays = Math.floor((timeTogether % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
-    const togetherHours = Math.floor((timeTogether % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const togetherMinutes = Math.floor((timeTogether % (1000 * 60 * 60)) / (1000 * 60));
-    const togetherSeconds = Math.floor((timeTogether % (1000 * 60)) / 1000);
-
-    document.getElementById('timeTogether').innerHTML = `
-        <span>${togetherYears} Anos</span><br>
-        <span>${togetherDays} Dias</span><br>
-        <span>${togetherHours} Horas</span><br>
-        <span>${togetherMinutes} Minutos</span><br>
-        <span>${togetherSeconds} Segundos</span>
-    `;
-
-    // Calculando o tempo restante para o próximo aniversário
-    const timeUntilAnniversary = anniversaryDate - now;
-
-    if (timeUntilAnniversary > 0) {
-        const countdownDays = Math.floor(timeUntilAnniversary / (1000 * 60 * 60 * 24));
-        const countdownHours = Math.floor((timeUntilAnniversary % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const countdownMinutes = Math.floor((timeUntilAnniversary % (1000 * 60 * 60)) / (1000 * 60));
-        const countdownSeconds = Math.floor((timeUntilAnniversary % (1000 * 60)) / 1000);
-
-        document.getElementById('countdown').innerHTML = `
-            <span>${countdownDays} Dias</span><br>
-            <span>${countdownHours} Horas</span><br>
-            <span>${countdownMinutes} Minutos</span><br>
-            <span>${countdownSeconds} Segundos</span>
-        `;
-    } else {
-        document.getElementById('countdown').innerHTML = `
-            <span>Completamos o nosso 4º aniversário! 🎉</span>
-        `;
-    }
-}
-        // Atualiza os timers a cada segundo
-        setInterval(updateTimers, 1000);
-        updateTimers();
-    </script>
+    <script src="qrcode.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
