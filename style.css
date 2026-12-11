@@ -1056,6 +1056,87 @@ html[data-theme="dark"] { color-scheme: dark; }
     .fab-fx { padding: 0.7rem; }
 }
 
+/* ---------- 14. Festa de aniversário ---------- */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 170; pointer-events: none; }
+.party {
+    position: fixed; inset: 0; z-index: 160;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.25rem;
+    background: rgba(42, 10, 25, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: fade 0.4s ease;
+}
+.party-card {
+    width: 100%; max-width: 460px;
+    max-height: 100%; overflow-y: auto;
+    text-align: center;
+    padding: clamp(1.8rem, 5vw, 2.6rem) clamp(1.3rem, 5vw, 2.2rem);
+    border-radius: 28px;
+    color: #fff;
+    background:
+        radial-gradient(24rem 14rem at 50% 0%, rgba(224, 88, 124, 0.5), transparent 70%),
+        linear-gradient(160deg, var(--rose-deep) 0%, var(--wine) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.75);
+    animation: pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.party-icon { display: block; width: 54px; height: 54px; margin: 0 auto 0.8rem; color: var(--blush); animation: beat 1.6s ease-in-out infinite; }
+.party-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blush); }
+.party-card h2 { margin: 0.5rem 0 0.7rem; font-family: var(--font-script); font-weight: 600; font-size: clamp(2.3rem, 9vw, 3.3rem); line-height: 1.1; color: #fff; }
+.party-years {
+    display: inline-block;
+    margin-bottom: 1.1rem;
+    padding: 0.35rem 1.1rem;
+    border-radius: 999px;
+    font-family: var(--font-title); font-weight: 700; font-size: 1.1rem;
+    color: var(--wine);
+    background: var(--blush);
+}
+.party-text { font-family: var(--font-title); font-style: italic; font-size: clamp(1.05rem, 3vw, 1.2rem); line-height: 1.7; color: rgba(255, 255, 255, 0.94); }
+.party-card .btn-primary { margin-top: 1.5rem; color: var(--rose-deep); background: #fff; box-shadow: none; }
+body.party-open { overflow: hidden; }
+
+.party-heart {
+    position: fixed; bottom: -50px; z-index: 165;
+    pointer-events: none;
+    font-size: var(--size, 22px);
+    opacity: 0;
+    animation: partyRise var(--dur, 7s) ease-in var(--delay, 0s) forwards;
+}
+@keyframes partyRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+    12% { opacity: 0.9; }
+    80% { opacity: 0.85; }
+    100% { transform: translate3d(var(--drift, 30px), -115vh, 0) scale(1.15) rotate(18deg); opacity: 0; }
+}
+
+.party-again { text-align: center; margin: -0.6rem 0 1.8rem; }
+.party-again .btn { width: auto; }
+
+/* ---------- 15. Última surpresa (final da página, discreta) ---------- */
+.secret {
+    position: relative;
+    padding: clamp(4.5rem, 10vw, 7rem) 1.25rem clamp(5rem, 11vw, 7.5rem);
+    text-align: center;
+    color: #f7e6e0;
+    background:
+        radial-gradient(34rem 18rem at 50% 100%, rgba(139, 26, 46, 0.35), transparent 70%),
+        linear-gradient(180deg, var(--wine) 0%, #1f050d 100%);
+    overflow: hidden;
+}
+.secret-spark { display: block; margin-bottom: 1rem; font-size: 1.4rem; color: var(--gold); animation: twinkle 3.2s ease-in-out infinite; }
+.secret h2 { font-family: var(--font-title); font-style: italic; font-weight: 500; font-size: clamp(1.7rem, 4.6vw, 2.5rem); color: #f3dcae; }
+.secret p { margin: 1.1rem auto 2rem; max-width: 46ch; color: rgba(247, 230, 224, 0.82); }
+.btn-secret {
+    color: #f3dcae;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(217, 178, 115, 0.7);
+    letter-spacing: 0.03em;
+}
+.btn-secret:hover { color: #2a0712; background: #e9c98f; transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(233, 201, 143, 0.7); }
+@keyframes twinkle { 0%, 100% { opacity: 0.45; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }

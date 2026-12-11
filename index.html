@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#b02f5a">
     <meta name="description" content="Uma homenagem à nossa história de amor.">
+
+    <!-- Prévia do link (WhatsApp, Instagram, Telegram...).
+         ATENÇÃO: troque https://SEU-ENDERECO.com/ pelo endereço real do site (com / no final).
+         O endereço da imagem precisa ser completo, senão a prévia não aparece.
+         Para trocar a foto da prévia, mude "atualmente.jpeg" pelo nome de outra foto. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Nossa História">
+    <meta property="og:title" content="Nossa história de amor ♥">
+    <meta property="og:description" content="Uma jornada cheia de momentos especiais. Feito com todo o carinho para você.">
+    <meta property="og:url" content="https://SEU-ENDERECO.com/">
+    <meta property="og:image" content="https://SEU-ENDERECO.com/atualmente.jpeg">
+    <meta property="og:image:alt" content="Nossa história de amor">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nossa história de amor ♥">
+    <meta name="twitter:description" content="Uma jornada cheia de momentos especiais. Feito com todo o carinho para você.">
+    <meta name="twitter:image" content="https://SEU-ENDERECO.com/atualmente.jpeg">
     <title>Anos Juntos</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +82,19 @@
 
     <!-- Corações flutuantes (decorativo) -->
     <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <!-- Festa do dia do aniversário (abre sozinha em 27/12; para ensaiar, use ?festa=1 no endereço) -->
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="partyTitle" hidden>
+        <div class="party-card">
+            <svg class="party-icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            <p class="party-kicker">Hoje é o nosso dia</p>
+            <h2 id="partyTitle">Feliz aniversário de namoro!</h2>
+            <p class="party-years" id="partyYears"></p>
+            <p class="party-text">Obrigada por tudo, por todos os momentos, por todo o amor e por ser a pessoa mais incrível do meu mundo, eu te amo mais que tudo.</p>
+            <button type="button" class="btn btn-primary" id="partyClose">Continuar nossa história</button>
+        </div>
+    </div>
 
     <!-- Navegação -->
     <header class="nav" id="nav">
@@ -189,6 +219,9 @@
                 </div>
 
                 <p class="today-banner" id="todayBanner" hidden></p>
+                <p class="party-again" id="partyAgainWrap" hidden>
+                    <button type="button" class="btn btn-ghost btn-sm" id="partyAgain">Fazer a festa de novo ♥</button>
+                </p>
 
                 <div class="counters">
                     <article class="counter-card featured reveal">
@@ -574,6 +607,16 @@
                 <p class="finale-title"><strong>Com amor, para sempre.</strong></p>
                 <p class="finale-text" data-typewriter><strong>Prometo continuar escrevendo essa história ao seu lado, um dia de cada vez.</strong></p>
                 <p class="finale-since" id="finaleSince"></p>
+            </div>
+        </section>
+
+        <!-- ============ ÚLTIMA SURPRESA (leva para senha.html) ============ -->
+        <section class="secret" id="surpresa">
+            <div class="container narrow reveal">
+                <span class="secret-spark" aria-hidden="true">✦</span>
+                <h2>E ainda tem uma última surpresa...</h2>
+                <p>Mas essa é um pouquinho diferente. Quero que você veja quando estiver sozinha, em um momento só seu. Guarde essa surpresa para quando estivermos a sós. ❤️</p>
+                <a class="btn btn-secret" href="senha.html">Descobrir minha última surpresa</a>
             </div>
         </section>
     </main>

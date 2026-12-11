@@ -11,6 +11,9 @@
     // Data inicial do relacionamento (não alterar).
     const START_DATE = new Date('2020-12-27T00:00:00');
 
+    // Para ensaiar a festa de aniversário em qualquer dia, abra o site com ?festa=1 no final do endereço.
+    const FORCE_PARTY = /[?&]festa=1(&|$)/.test(location.search);
+
     // Tela de abertura (pergunta-surpresa).
     // Atenção: é um charme romântico, não uma proteção real: o código do site pode ser lido por quem abrir o arquivo.
     const GATE = {
@@ -70,6 +73,13 @@
 
     const pad = (v) => String(v).padStart(2, '0');
 
+    // Hoje é o dia do aniversário de namoro? (mesmo dia e mês da data inicial, a partir do 1º ano)
+    function isAnniversaryDay(now) {
+        return now.getMonth() === START_DATE.getMonth() &&
+               now.getDate() === START_DATE.getDate() &&
+               now.getFullYear() > START_DATE.getFullYear();
+    }
+
     function setValue(id, text) {
         const el = $(id);
         if (!el || el.textContent === text) return;
@@ -118,8 +128,8 @@
 
             // Dia do aniversário
             const banner = $('todayBanner');
-            const isAnniversary = now.getMonth() === START_DATE.getMonth() &&
-                                  now.getDate() === START_DATE.getDate() && t.years >= 1;
+            const isAnniversary = isAnniversaryDay(now);
+            $('partyAgainWrap').hidden = !(isAnniversary || FORCE_PARTY);
             if (isAnniversary) {
                 banner.textContent = 'Hoje é o nosso dia! Completamos ' + t.years +
                                      (t.years === 1 ? ' ano' : ' anos') + ' juntos.';
@@ -758,6 +768,164 @@
         }, 'image/png');
     });
 
+    /* ---------- 9b. Festa do dia do aniversário ---------- */
+    // Confete + corações subindo + mensagem especial. Abre sozinha em 27/12 (uma vez por visita).
+    const partyEl = $('party');
+    const partyCanvas = $('confetti');
+    const partyClose = $('partyClose');
+    let confettiRun = 0;
+
+    function runConfetti(ms) {
+        if (reduceMotion || !partyCanvas) return;
+        const run = ++confettiRun;                    // uma nova festa cancela a anterior
+        const ctx = partyCanvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const colors = ['#e0587c', '#b02f5a', '#ffd9e1', '#c9a36c', '#ffffff', '#ff9db6'];
+        const small = window.innerWidth < 600;
+        const parts = [];
+
+        function fit() {
+            partyCanvas.width = Math.round(window.innerWidth * dpr);
+            partyCanvas.height = Math.round(window.innerHeight * dpr);
+        }
+        fit();
+        window.addEventListener('resize', fit);
+
+        function add(x, y, vx, vy) {
+            parts.push({
+                x: x, y: y, vx: vx, vy: vy,
+                w: 6 + Math.random() * 7, h: 4 + Math.random() * 6,
+                rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 10,
+                sway: Math.random() * 6.28,
+                heart: Math.random() < 0.18,
+                c: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+        // canhões de confete saindo dos dois cantos de baixo
+        function cannons() {
+            const n = small ? 36 : 70;
+            for (let i = 0; i < n; i++) {
+                const fromLeft = i % 2 === 0;
+                const ang = (55 + Math.random() * 25) * Math.PI / 180;
+                const speed = (small ? 650 : 800) + Math.random() * 550;
+                add(fromLeft ? 0 : window.innerWidth, window.innerHeight,
+                    (fromLeft ? 1 : -1) * Math.cos(ang) * speed, -Math.sin(ang) * speed);
+            }
+        }
+        cannons();
+        setTimeout(cannons, 900);
+
+        const start = performance.now();
+        let last = start;
+        let carry = 0;
+        function frame(now) {
+            if (run !== confettiRun) return;
+            const dt = Math.min((now - last) / 1000, 0.05);
+            last = now;
+            const W = window.innerWidth, H = window.innerHeight;
+
+            // chuva de confete durante a festa
+            if (now - start < ms) {
+                carry += dt * (small ? 28 : 55);
+                while (carry >= 1) { carry--; add(Math.random() * W, -12, (Math.random() - 0.5) * 60, 80 + Math.random() * 200); }
+            }
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            for (let i = parts.length - 1; i >= 0; i--) {
+                const p = parts[i];
+                p.vy = Math.min(p.vy + 900 * dt, 340);          // gravidade, com velocidade máxima de queda
+                p.vx *= 1 - 1.3 * dt;                            // resistência do ar
+                p.sway += 4 * dt;
+                p.x += (p.vx + Math.sin(p.sway) * 36) * dt;
+                p.y += p.vy * dt;
+                p.rot += p.vr * dt;
+                if (p.y > H + 30) { parts.splice(i, 1); continue; }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.c;
+                if (p.heart) {
+                    ctx.font = Math.round(p.w * 2) + 'px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('\u2665', 0, 0);
+                } else {
+                    ctx.scale(1, Math.cos(p.sway));              // efeito de papel girando
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                ctx.restore();
+            }
+
+            if (now - start < ms || parts.length) {
+                requestAnimationFrame(frame);
+            } else {
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
+                window.removeEventListener('resize', fit);
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function riseHearts() {
+        if (reduceMotion) return;
+        const colors = ['#e0587c', '#ff9db6', '#ffd9e1', '#c9a36c', '#ffffff'];
+        const count = window.innerWidth < 600 ? 16 : 30;
+        for (let i = 0; i < count; i++) {
+            const h = document.createElement('span');
+            const dur = 5 + Math.random() * 4;
+            const delay = Math.random() * 3.5;
+            h.className = 'party-heart';
+            h.textContent = '\u2665';
+            h.setAttribute('aria-hidden', 'true');
+            h.style.left = (Math.random() * 100).toFixed(1) + '%';
+            h.style.color = colors[Math.floor(Math.random() * colors.length)];
+            h.style.setProperty('--size', Math.round(18 + Math.random() * 30) + 'px');
+            h.style.setProperty('--dur', dur.toFixed(1) + 's');
+            h.style.setProperty('--delay', delay.toFixed(1) + 's');
+            h.style.setProperty('--drift', Math.round(Math.random() * 120 - 60) + 'px');
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), (dur + delay) * 1000 + 300);
+        }
+    }
+
+    function openParty() {
+        if (!partyEl) return;
+        const years = Math.max(timeTogether(new Date()).years, 1);
+        $('partyYears').textContent = years + (years === 1 ? ' ano juntos' : ' anos juntos');
+        partyEl.hidden = false;
+        document.body.classList.add('party-open');
+        partyClose.focus({ preventScroll: true });
+        runConfetti(7000);
+        riseHearts();
+    }
+
+    function closeParty() {
+        partyEl.hidden = true;
+        document.body.classList.remove('party-open');
+    }
+
+    if (partyEl) {
+        partyClose.addEventListener('click', closeParty);
+        document.addEventListener('keydown', (e) => {
+            if (partyEl.hidden) return;
+            if (e.key === 'Escape') closeParty();
+            else if (e.key === 'Tab') { e.preventDefault(); partyClose.focus(); }
+        });
+        $('partyAgain').addEventListener('click', openParty);
+    }
+
+    // Chamada quando a página começa (depois da tela de abertura): abre a festa no dia do aniversário.
+    function maybeParty() {
+        if (!partyEl || !(FORCE_PARTY || isAnniversaryDay(new Date()))) return;
+        let seen = false;
+        try { seen = sessionStorage.getItem('partySeen') === '1'; } catch (e) { /* ignorar */ }
+        if (seen && !FORCE_PARTY) return;
+        try { sessionStorage.setItem('partySeen', '1'); } catch (e) { /* ignorar */ }
+        setTimeout(openParty, reduceMotion ? 0 : 600);
+    }
+
     /* ---------- 10. Animações de entrada e tela de abertura ---------- */
     let started = false;
 
@@ -796,6 +964,8 @@
             }, { threshold: 0.6 });
             fio.observe(finale);
         }
+
+        maybeParty();
     }
 
     function normalize(s) {

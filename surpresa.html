@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="locked">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12030a">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Só nós</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="surpresa.css">
+    <style>html.locked body { visibility: hidden; }</style>
+    <script>
+        // Quem chegar aqui sem passar pela tela de senha volta para ela.
+        (function () {
+            var h = document.documentElement, ok = false;
+            try { ok = sessionStorage.getItem('surpresaOk') === '1'; } catch (e) { /* ignorar */ }
+            if (!ok && window.name === 'surpresaOk') ok = true;
+            if (!ok) { location.replace('senha.html'); return; }
+            h.classList.remove('locked');
+            h.classList.add('js');
+        })();
+    </script>
+</head>
+<body data-page="surpresa">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></symbol>
+    </svg>
+
+    <div class="embers" id="embers" aria-hidden="true"></div>
+    <div class="veil intro" id="veil" aria-hidden="true"></div>
+
+    <!-- Música: arquivo local TeethTongue.mp3 (mesma pasta do site; atenção às maiúsculas) -->
+    <audio id="bgm" src="TeethTongue.mp3" loop preload="auto"></audio>
+
+    <div class="topbar">
+        <a class="back-link" href="index.html">← Voltar ao site</a>
+    </div>
+    <button type="button" class="music-btn" id="musicBtn" aria-label="Pausar a música" aria-pressed="false">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="label" id="musicLabel">Música</span>
+    </button>
+
+    <main class="page">
+        <!-- ============ APRESENTAÇÃO ============ -->
+        <section class="section hero" id="topo">
+            <div class="wrap">
+                <p class="kicker rv">Só nossa</p>
+                <h1 class="rv" style="--d:.1s">Uma brincadeira íntima</h1>
+                <div class="rule rv" style="--d:.2s" aria-hidden="true">♥</div>
+
+                <div class="intro">
+                    <p class="rv" style="--d:.3s">Bom, agora que você chegou até aqui, já deve ter percebido que essa parte da surpresa é um pouquinho diferente das outras.</p>
+                    <p class="rv" style="--d:.5s">Preparei uma brincadeira só para nós, para quando estivermos a sós, bem pertinho, num momento só nosso. A ideia é deixar tudo mais divertido, sair um pouco da rotina e descobrir novas maneiras de aproveitar o nosso momento a dois.</p>
+                    <p class="rv" style="--d:.7s">Aqui não existem obrigações nem regras. É só uma forma de brincar, experimentar e ganhar ideias para os nossos momentos juntos. O mais importante é que a gente esteja à vontade e com vontade de participar. Se alguma opção não for o que a gente quer naquele momento, é só girar de novo, sem explicações e sem constrangimento.</p>
+                    <p class="close rv" style="--d:.9s">Então, vamos girar a roleta e descobrir o que ela reserva para nós? ❤️</p>
+                </div>
+
+                <p class="adult-note rv" style="--d:1s">Conteúdo para adultos. Tudo aqui só vale se for bom e confortável para nós.</p>
+                <a class="btn btn-gold rv" style="--d:1.1s" href="#roleta">Ir para a roleta</a>
+            </div>
+        </section>
+
+        <!-- ============ PLAYLIST (o link vem de PLAYLIST_URL em surpresa.js) ============ -->
+        <section class="section playlist-section" id="playlist" hidden>
+            <div class="wrap">
+                <div class="playlist-card rv">
+                    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <p class="kicker">Trilha da brincadeira</p>
+                    <h2>Antes de girar, um clima</h2>
+                    <p class="playlist-text">Preparei uma playlist para a nossa brincadeira. Quando a gente começar, dá o play, baixa a luz e deixa a música fazer o resto. ♪</p>
+                    <a class="btn btn-gold" id="playlistLink" href="#" target="_blank" rel="noopener noreferrer"><span id="playlistLabel">Abrir a playlist</span></a>
+                    <p class="playlist-note">Ela abre em outra aba, e a música desta página pausa para você ouvir só a playlist.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ROLETA ============ -->
+        <section class="section wheel-section" id="roleta">
+            <div class="wrap">
+                <h2 class="rv">A roleta</h2>
+                <p class="sub rv" style="--d:.1s">Gire e veja onde ela para. Cada opção é só uma ideia, e a gente decide junto o quanto topa.</p>
+                <p class="sub-help rv" style="--d:.15s">A brincadeira vai esquentando por etapas. Girem quantas vezes quiserem em cada uma e só avancem quando os dois quiserem.</p>
+
+                <!-- Indicador de progresso (as etapas e a ordem ficam em FASES, no surpresa.js) -->
+                <div class="stepper-wrap rv" id="stepperWrap" style="--d:.18s">
+                    <ol class="stepper" id="stepper" aria-label="Etapas da brincadeira"></ol>
+                    <p class="stage-title" id="stageTitle" aria-live="polite"></p>
+                </div>
+
+                <div class="final-msg" id="finalMsg" role="status" hidden>
+                    <span class="final-spark" aria-hidden="true">✦</span>
+                    <h3>Chegamos à etapa final ♥</h3>
+                    <p>Viemos devagar, do jeito que essa brincadeira merece. Daqui para a frente o ritmo é nosso: girar, escolher, experimentar e aproveitar sem pressa, só com o que a gente quiser.</p>
+                </div>
+
+                <div class="wheel-stage rv" id="stage" style="--d:.2s">
+                    <div class="wheel" id="wheel"><canvas id="wheelCanvas" role="img" aria-label="Roleta com as opções da brincadeira"></canvas></div>
+                    <span class="pointer" id="pointer" aria-hidden="true"></span>
+                </div>
+
+                <button type="button" class="btn btn-gold" id="spinBtn">Girar a roleta</button>
+
+                <div class="result" id="result" aria-live="polite" hidden>
+                    <span class="chip" id="rCat"></span>
+                    <h3 id="rTitle"></h3>
+                    <p class="rtext" id="rText"></p>
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-gold" id="againBtn">Girar novamente</button>
+                        <button type="button" class="btn btn-ghost" id="skipBtn">Pular essa opção</button>
+                    </div>
+                    <p class="note">Sem pressão: se não estiver com vontade, é só girar de novo, sem precisar explicar nada. ♥</p>
+                </div>
+
+                <!-- Avançar entre as etapas: só quando vocês quiserem -->
+                <div class="stage-nav" id="stageNav">
+                    <button type="button" class="btn btn-ghost btn-stage" id="nextStageBtn"><span>Avançar para a próxima etapa</span><small id="nextName"></small></button>
+                    <button type="button" class="btn btn-ghost btn-stage" id="skipStageBtn"><span>Pular uma etapa</span><small id="skipName"></small></button>
+                    <button type="button" class="btn btn-ghost btn-stage" id="restartBtn" hidden><span>Recomeçar do início</span></button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="foot">
+            <p>Feito só para nós ♥</p>
+            <p style="margin-top:.8rem"><a href="index.html">Voltar ao site</a></p>
+        </footer>
+    </main>
+
+    <script src="surpresa.js"></script>
+</body>
+</html>

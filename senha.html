@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12030a">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Uma surpresa só nossa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="surpresa.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="gate-page" data-page="senha">
+    <div class="embers" id="embers" aria-hidden="true"></div>
+    <div class="veil" id="veil" aria-hidden="true"></div>
+
+    <main class="lock-card" id="lockCard">
+        <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 10V7.5a5 5 0 0 1 10 0V10M5.5 10h13a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1z"/>
+            <path fill="currentColor" d="M12 17.4s-2.6-1.6-2.6-3.3a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7c0 1.7-2.6 3.3-2.6 3.3z"/>
+        </svg>
+        <p class="kicker">Última surpresa</p>
+        <h1>Só nossa</h1>
+        <p class="ask">Essa surpresa é só nossa. Para continuar, me conte: qual é o seu filme preferido?</p>
+
+        <form id="lockForm" autocomplete="off" novalidate>
+            <input id="lockInput" type="text" placeholder="Digite o nome do filme…" aria-label="Seu filme preferido"
+                   autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+            <button class="btn btn-gold" type="submit">Abrir</button>
+        </form>
+        <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+        <p class="lock-hint" id="lockHint" hidden></p>
+        <a class="back-link" href="index.html">← Voltar para o site</a>
+    </main>
+
+    <script src="surpresa.js"></script>
+</body>
+</html>
