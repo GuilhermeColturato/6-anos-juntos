@@ -34,7 +34,7 @@
 
     // Playlist para a hora da brincadeira (Spotify, YouTube etc.): cole o link completo entre as aspas.
     // Vazio = o cartão da playlist não aparece na página.
-    const PLAYLIST_URL = '';
+    const PLAYLIST_URL = 'https://open.spotify.com/playlist/06PTJoM1hz9o3UqHDZUVzr?si=d3bbd7b4f2844e1b';
 
     // ===== ROLETA: edite aqui para adicionar, remover ou trocar ideias =====
     // cat    = categoria (aparece como etiqueta no resultado)
@@ -123,7 +123,7 @@
         {
             cat: 'Provocação',
             title: 'De joelhos',
-            text: 'Uma pessoa se ajoelha diante da outra e começa a distribuir beijos pelo corpo. A outra escolhe onde quer receber, mas tem uma regra: nada de usar as mãos, apenas beijos.'
+            text: 'Uma pessoa se ajoelha diante da outra e distribui beijos pelo corpo, deixando a outra escolher onde quer receber.'
         },
         {
             cat: 'Provocação',
@@ -155,7 +155,7 @@
         {
             cat: 'Desafio',
             title: 'Escolha uma posição',
-            text: 'Escolham uma posição diferente que nunca fizeram e experimentem juntos, pode pesquisar se quiser.'
+            text: 'Escolham uma posição diferente que nunca fizeram e experimentem juntos. Pode pesquisar se quiser.'
         }
     ];
 
